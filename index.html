@@ -25,6 +25,36 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
+    .program-switcher {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      z-index: 20;
+      display: flex;
+      gap: 4px;
+      transform: translateX(-50%);
+      padding: 4px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--panel);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .program-switcher button {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--ink);
+      font: 700 13px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+
+    .program-switcher button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
     .page {
       display: grid;
       place-items: center;
@@ -32,6 +62,31 @@
       padding: 48px 20px;
       position: relative;
       z-index: 2;
+    }
+
+    #saif-program {
+      display: none;
+      position: fixed;
+      inset: 62px 0 0;
+      z-index: 10;
+      width: 100%;
+      height: calc(100vh - 62px);
+      border: 0;
+      background: #ffffff;
+    }
+
+    body.show-saif {
+      display: block;
+      background: #ffffff;
+    }
+
+    body.show-saif .page,
+    body.show-saif #spawn-layer {
+      display: none;
+    }
+
+    body.show-saif #saif-program {
+      display: block;
     }
 
     .note {
@@ -122,6 +177,11 @@
   </style>
 </head>
 <body>
+  <nav class="program-switcher" aria-label="Choose program">
+    <button type="button" class="active" data-program="pixel" aria-pressed="true">Pixel</button>
+    <button type="button" data-program="saif" aria-pressed="false">SAIF</button>
+  </nav>
+
   <main class="page">
     <p class="note">
       If your drawing is good enough, it will be kept. If not, try again. Always think outside the box.
@@ -139,8 +199,29 @@
   </main>
 
   <div id="spawn-layer" aria-hidden="true"></div>
+  <iframe id="saif-program" title="SAIF" src="about:blank" allow="gamepad *;" referrerpolicy="no-referrer"></iframe>
 
   <script>
+    const programButtons = document.querySelectorAll('.program-switcher button');
+    const saifProgram = document.getElementById('saif-program');
+
+    programButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const showSaif = button.dataset.program === 'saif';
+        document.body.classList.toggle('show-saif', showSaif);
+        programButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle('active', isActive);
+          item.setAttribute('aria-pressed', String(isActive));
+        });
+
+        if (showSaif && saifProgram.dataset.loaded !== 'true') {
+          saifProgram.src = 'https://kcarlson4943.github.io/saif/';
+          saifProgram.dataset.loaded = 'true';
+        }
+      });
+    });
+
     const grid = document.getElementById('grid');
     const submitButton = document.querySelector('.action-button');
     const spawnLayer = document.getElementById('spawn-layer');

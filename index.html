@@ -204,6 +204,31 @@
   <script>
     const programButtons = document.querySelectorAll('.program-switcher button');
     const saifProgram = document.getElementById('saif-program');
+    const saifProgramContent = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>tab opener</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+    <iframe src="" title="yay" id="yay" style="width:100%;height:90vh;border:0" allow="gamepad *;" referrerpolicy="no-referrer"></iframe>
+    <br>
+    <button onclick="rem();document.getElementById('yay').setAttribute('src','https://www.google.com/webhp?igu=1')">Gemini</button>
+
+    <script>
+      function rem() {
+        document.getElementById('yay').setAttribute('src', '');
+        document.getElementById('yay').removeAttribute('srcdoc');
+      }
+
+      function yaha() {
+        document.getElementById('namea').innerText =
+          document.getElementById('yay').contentDocument.getElementsByTagName('html')[0].outerHTML;
+      }
+    <\/script>
+  </body>
+</html>`;
 
     programButtons.forEach((button) => {
       button.addEventListener('click', () => {
@@ -216,7 +241,7 @@
         });
 
         if (showSaif && saifProgram.dataset.loaded !== 'true') {
-          saifProgram.src = 'https://kcarlson4943.github.io/saif/';
+          saifProgram.srcdoc = saifProgramContent;
           saifProgram.dataset.loaded = 'true';
         }
       });

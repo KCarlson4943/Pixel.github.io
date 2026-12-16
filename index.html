@@ -178,10 +178,10 @@
     }
   </style>
 </head>
-<body>
+<body class="show-saif">
   <nav class="program-switcher" aria-label="Choose program">
-    <button type="button" class="active" data-program="pixel" aria-pressed="true">Pixel</button>
-    <button type="button" data-program="saif" aria-pressed="false">SAIF</button>
+    <button type="button" class="active" data-program="saif" aria-pressed="true">SAIF</button>
+    <button type="button" data-program="pixel" aria-pressed="false">Pixel</button>
   </nav>
 
   <main class="page">
@@ -231,6 +231,9 @@
     <\/script>
   </body>
 </html>`;
+
+    saifProgram.srcdoc = saifProgramContent;
+    saifProgram.dataset.loaded = 'true';
 
     programButtons.forEach((button) => {
       button.addEventListener('click', () => {
